@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { projects } from "../hooks/projectsData";
 import "./styles/projectdetails.css";
@@ -8,6 +9,17 @@ export default function ProjectDetails() {
   const { id } = useParams();
   const index = projects.findIndex((p) => p.id === id);
   const project = projects[index];
+
+  useEffect(() => {
+    const previous = document.title;
+    document.title = project
+      ? `${project.title} | Liezel Cardente`
+      : "Project not found | Liezel Cardente";
+
+    return () => {
+      document.title = previous;
+    };
+  }, [project]);
 
   if (!project) {
     return (
