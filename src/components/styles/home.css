@@ -345,10 +345,6 @@ body:not(.light) .tech-btn img.mono {
   }
 }
 
-/* ==========================================================
-   Load sequence (works with the animations in hero.css)
-========================================================== */
-
 @keyframes homeRise {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: none; }
@@ -362,7 +358,6 @@ body:not(.light) .tech-btn img.mono {
   animation: homeRise 0.8s 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-/* Re-time the hero.css animations so they follow the photo */
 .hero.home.show .hero-title { animation-delay: 0.4s; }
 .hero.home.show .hero-sub   { animation-delay: 0.55s; }
 .hero.home.show .hero-name  { animation-delay: 1.1s; }
