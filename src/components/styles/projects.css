@@ -1,0 +1,356 @@
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap");
+
+.projects,
+.projects * {
+  font-family: "Inter", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.projects {
+  position: relative;
+  overflow: hidden;
+}
+
+#projects {
+  --projects-accent: #b3262d;   
+  --slide-duration: 6s;         
+
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: stretch;
+  padding: 6rem clamp(24px, 8vw, 120px);
+  overflow: hidden;
+  text-align: left;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.projects-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-name {
+  background: linear-gradient(var(--projects-accent), var(--projects-accent))
+    no-repeat 0 100% / 100% 0.1em;
+  padding-bottom: 0.25em;
+}
+
+#projects.show .project-name,
+.projects.show .project-name {
+  animation: projUnderline 0.9s 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes projUnderline {
+  from { background-size: 0% 0.1em; }
+  to   { background-size: 100% 0.1em; }
+}
+
+.projects-title,
+.projects-title span {
+  font-family: "Abril Fatface", Georgia, "Times New Roman", serif;
+}
+
+.projects-title {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.projects-title span {
+  color: var(--projects-accent);
+}
+
+.projects-bgs {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+
+.projects-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(1);
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.projects-bg.active {
+  opacity: 0.16;
+  transform: scale(1);
+}
+
+body.light .projects-bg.active,
+:root[data-theme="light"] .projects-bg.active,
+:root.light .projects-bg.active {
+  opacity: 0.1;
+}
+
+.projects-slider {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.projects-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.projects-tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--hero-text);
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.projects-tab:hover {
+  opacity: 0.75;
+}
+
+.projects-tab[aria-selected="true"] {
+  border-color: var(--projects-accent);
+  opacity: 1;
+}
+
+.projects-tab:focus-visible {
+  outline: 2px solid #7fb4ff;
+  outline-offset: 3px;
+}
+
+.tab-num {
+  font-family: "Abril Fatface", Georgia, "Times New Roman", serif;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.tab-progress {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 3px;
+  background: var(--projects-accent);
+  transform-origin: left;
+  animation: projProgress var(--slide-duration) linear forwards;
+}
+
+.projects-slider:hover .tab-progress {
+  animation-play-state: paused;
+}
+
+@keyframes projProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.projects-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(500px, 44%);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  min-height: 400px;
+  touch-action: pan-y;
+}
+
+.projects-copy {
+  width: 100%;
+  max-width: 620px;
+}
+
+.projects-copy h3 {
+  font-family: "Abril Fatface", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.projects-line {
+  display: block;
+  height: 1px;
+  margin: 1.75rem 0;
+  background: var(--hero-text);
+}
+
+.projects-copy p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  opacity: 0.88;
+}
+
+.projects-btn {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 1rem 2.6rem;
+  border: 1px dashed var(--projects-accent);
+  background: var(--hero-key-body);
+  color: var(--hero-text);
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.projects-btn:hover {
+  border-style: solid;
+  background: var(--projects-accent);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.projects-btn:focus-visible {
+  outline: 2px solid #7fb4ff;
+  outline-offset: 3px;
+}
+
+.projects-copy > * {
+  animation: projRise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.projects-copy > :nth-child(2) {
+  transform-origin: left;
+  animation-name: projGrow;
+  animation-duration: 0.9s;
+  animation-delay: 0.1s;
+}
+.projects-copy > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+.projects-copy > :nth-child(4) {
+  animation-delay: 0.28s;
+}
+
+@keyframes projRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes projGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.projects-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--hero-key-body);
+}
+
+.projects-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  clip-path: inset(0 0 0 14%);
+  transition: opacity 0.8s ease,
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.projects-media img.active {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0);
+}
+
+@media (max-width: 900px) {
+  .projects-slider {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .projects-tabs {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .projects-tab {
+    width: 64px;
+    height: 64px;
+  }
+
+  .tab-num {
+    font-size: 1.5rem;
+  }
+
+  .projects-bgs {
+    inset: 0;
+  }
+
+  .projects-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .projects-media {
+    position: relative;
+    order: -1;
+    width: 100%;
+    max-width: 560px;
+    margin-bottom: 1.75rem;
+  }
+
+  .projects-copy {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-copy > * {
+    animation: none;
+  }
+
+  .tab-progress {
+    display: none;
+  }
+
+  .projects-bg,
+  .projects-media img,
+  .projects-tab,
+  .projects-btn {
+    transition: none;
+  }
+
+  .projects.show .project-name {
+  animation: none;
+  }
+}

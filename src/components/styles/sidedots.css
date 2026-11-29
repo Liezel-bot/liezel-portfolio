@@ -1,0 +1,24 @@
+.dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+}
+
+.dots a {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 10px 0;
+
+  background: #888;
+  border-radius: 50%;
+
+  transition: 0.3s;
+}
+
+.dots a.active {
+  background: #fff;
+}
+

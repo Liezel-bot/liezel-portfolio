@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+:root {
+  --font-sans: "Inter", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Abril Fatface", Georgia, "Times New Roman", serif;
+}
+
+#hero,
+#hero *,
+#about,
+#about *,
+#projects,
+#projects *,
+#contact,
+#contact * {
+  font-family: var(--font-sans);
+}
+
+#hero .hero-title,
+#about .about-title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+#contact .contact-title {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+#hero .hero-title,
+#hero .hero-title *,
+#about .about-title,
+#about .about-title *,
+#contact .contact-title,
+#contact .contact-title *,
+#contact .contact-success h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+#hero .hero-title,
+#about .about-title,
+#contact .contact-title {
+  line-height: 1.04;
+}
+
+#projects .projects-title,
+#projects .projects-title *,
+#projects .projects-copy h3,
+#projects .tab-num {
+  font-family: var(--font-display);
+}
+
+#hero .hero-sub,
+#about .about-sub,
+#contact .contact-lead,
+#projects .projects-copy p {
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--hero-muted);
+  opacity: 1;
+}
+
+body header,
+body header * {
+  font-family: var(--font-sans);
+}
+
+body header > :not(nav):not(.theme-toggle):not(#theme-toggle),
+body header > :not(nav):not(.theme-toggle):not(#theme-toggle) * {
+  font-family: var(--font-display);
+  font-weight: 400 !important;
+  letter-spacing: 0;
+}

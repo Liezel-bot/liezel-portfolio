@@ -1,0 +1,108 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --hero-bg: #0a0a0a;
+  --hero-text: #ffffff;
+  --hero-muted: #9a9a9a;
+  --hero-border: rgba(255, 255, 255, 0.28);
+  --hero-pill-bg: #000000;
+  --hero-key-body: #0a0a0a;
+  --hero-key-side: #2a2a2a;
+  --hero-key-line: #ffffff;
+  --hero-key-edge: #000000;
+  --hero-dock-bg: rgba(0, 0, 0, 0.9);
+  --hero-dock-icon: #cfcfcf;
+  --hero-dock-icon-active: #ffffff;
+}
+
+:root[data-theme="light"],
+:root.light,
+body.light,
+[data-theme="light"] {
+  --hero-bg: #ffffff;
+  --hero-text: #000000;
+  --hero-muted: #5c5c5c;
+  --hero-border: rgba(0, 0, 0, 0.25);
+  --hero-pill-bg: #ffffff;
+  --hero-key-body: #ffffff;
+  --hero-key-side: #cfcfcf;
+  --hero-key-line: #000000;
+  --hero-key-edge: #000000;
+  --hero-dock-bg: rgba(255, 255, 255, 0.92);
+  --hero-dock-icon: #3a3a3a;
+  --hero-dock-icon-active: #000000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  color: #e5e5e5;
+  scroll-snap-type: y mandatory;
+  overflow-x: hidden;   /* add */
+  overflow-y: scroll;
+  transition: 0.3s;
+}
+
+/* Light mode */
+body.light {
+  background: #ffffff;
+  color: #111;
+}
+
+section {
+  overflow-x: clip;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 20px;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 80px;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;      /* vertical centering */
+  justify-content: center;  /* horizontal centering */
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  overflow: hidden;
+  font-family: "Inter", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
