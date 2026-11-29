@@ -2,8 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import "../styles/loader.css";
 
 const LOGO = ["L", "A", "."]; 
-const MIN_MS = 1500; 
-const MAX_MS = 4000; 
+const MIN_MS = 700; 
 
 const reduceMotion =
   typeof window !== "undefined" &&
@@ -20,33 +19,10 @@ export default function Loader() {
 
   useEffect(() => {
     if (reduceMotion) return;
-
-    const start = performance.now();
-    let started = false;
-    let exitTimer;
-    let maxTimer;
-
-    const begin = () => {
-      if (started) return;
-      started = true;
-      clearTimeout(maxTimer);
-      window.removeEventListener("load", begin);
-      const wait = Math.max(0, MIN_MS - (performance.now() - start));
-      exitTimer = setTimeout(() => setPhase("exit"), wait);
-    };
-
-    if (document.readyState === "complete") begin();
-    else window.addEventListener("load", begin);
-    maxTimer = setTimeout(begin, MAX_MS);
-
-    return () => {
-      clearTimeout(exitTimer);
-      clearTimeout(maxTimer);
-      window.removeEventListener("load", begin);
-    };
+    const timer = setTimeout(() => setPhase("exit"), MIN_MS);
+    return () => clearTimeout(timer);
   }, []);
 
-  // Stop the page from scrolling behind the loader
   useEffect(() => {
     if (phase !== "show") return;
     const block = (e) => e.preventDefault();

@@ -29,12 +29,12 @@
 .loader-logo span {
   display: inline-block;
   transform: translateY(115%);
-  animation: loaderLetter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation: loaderLetter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
-.loader-logo span:nth-child(1) { animation-delay: 0.1s; }
-.loader-logo span:nth-child(2) { animation-delay: 0.22s; }
-.loader-logo span:nth-child(3) { animation-delay: 0.38s; }
+.loader-logo span:nth-child(1) { animation-delay: 0.05s; }
+.loader-logo span:nth-child(2) { animation-delay: 0.12s; }
+.loader-logo span:nth-child(3) { animation-delay: 0.2s; }
 
 .loader-logo .dot {
   color: var(--accent, #b3262d);
@@ -55,7 +55,7 @@
   background: var(--accent, #b3262d);
   transform: scaleX(0);
   transform-origin: left;
-  animation: loaderFill 1.2s 0.2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation: loaderFill 0.6s 0.05s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
 
 .loader.exit {

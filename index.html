@@ -4,9 +4,70 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/LA.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LA | Portfolio</title>
+    <title>Liezel Cardente | Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Liezel Cardente, a BSIT student and full-stack developer building modern, minimalist, high-performance web applications with React and Node.js."
+    />
+    <meta name="author" content="Liezel Cardente" />
+    <link rel="canonical" href="https://liezelcardente.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Liezel Cardente" />
+    <meta property="og:title" content="Liezel Cardente | Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Modern, minimalist, high-performance web applications. See my projects, tech stack, and how to reach me."
+    />
+    <meta property="og:url" content="https://liezelcardente.vercel.app/" />
+    <meta property="og:image" content="https://liezelcardente.vercel.app/og-image.png" />
+    <meta property="og:image:alt" content="Liezel Cardente, full-stack developer" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Liezel Cardente | Full-Stack Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Modern, minimalist, high-performance web applications. See my projects and tech stack."
+    />
+    <meta name="twitter:image" content="https://liezelcardente.vercel.app/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Liezel Cardente",
+        "url": "https://liezelcardente.vercel.app/",
+        "jobTitle": "Full-Stack Developer",
+        "sameAs": ["https://github.com/Liezel-bot"],
+        "knowsAbout": ["React", "JavaScript", "Node.js", "Python", "PostgreSQL", "MySQL", "Docker"]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/liezel.jpg"
+      fetchpriority="high"
+    />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   </head>
   <body>
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.body.classList.add("light");
+        }
+      } catch (e) {}
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
