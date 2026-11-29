@@ -329,7 +329,7 @@ export default function Home() {
         <div className="hero-inner home-grid">
           <div className="home-side">
             <div className="home-photo">
-              <img src="/images/liezel.jpg" alt="Photo of Liezel" />
+              <img src="/images/liezel.webp" alt="Photo of Liezel" />
             </div>
 
             <div className="home-school">
