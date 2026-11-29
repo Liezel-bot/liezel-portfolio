@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://liezelcardente.vercel.app/sitemap.xml
