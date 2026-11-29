@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useBreakpoint } from "../hooks/useBreakpoint";
+import { scrollToSection, setScrollTarget } from "./ui/scrollTo";
 import "./styles/navbar.css";
 import "./styles/fonts.css";
 import ThemeToggleButton from "./ui/ThemeToggleButton";
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { isMobile } = useBreakpoint();
 
   useEffect(() => {
@@ -60,6 +62,20 @@ export default function Navbar() {
     };
   }, [pathname]);
 
+  const goTo = (e, id) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+
+    e.preventDefault();
+    setMenuOpen(false);
+
+    if (pathname === "/") {
+      scrollToSection(id);
+    } else {
+      setScrollTarget(id);
+      navigate("/");
+    }
+  };
+
   return (
     <header>
       <h2>LA.</h2>
@@ -69,10 +85,10 @@ export default function Navbar() {
           {links.map(({ id, label }) => (
             <Link
               key={id}
-              to={`/#${id}`}
+              to="/"
               className={activeSection === id ? "active" : ""}
               aria-label={label}
-              onClick={() => setMenuOpen(false)}
+              onClick={(e) => goTo(e, id)}
             >
               {label}
             </Link>
